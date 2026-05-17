@@ -1,14 +1,10 @@
 "use client";
 
 import React from "react";
-import { getCarouselImages } from "../../lib/imageUtils";
 
-const images = getCarouselImages();
-
-export default function WorkGallery() {
+export default function WorkGallery({ images }) {
   return (
     <div className="mt-[5vh]">
-      {/* Title section with horizontal margin */}
       <div className="mx-[10vw] flex flex-col">
         <h2 className="main-heading font-extralight leading-tight">
           Working{" "}
@@ -17,22 +13,20 @@ export default function WorkGallery() {
             <span className="underline relative -top-10 ml-[2vw] font-extralight text-lg md:text-lg lg:text-xl">
               view all
             </span>
-
           </span>
         </h2>
       </div>
 
-      {/* Scrolling container without horizontal margin */}
       <div className="relative overflow-hidden">
         <div
           className="flex space-x-6 whitespace-nowrap animate-scroll px-[10vw]"
           style={{ animationDuration: "40s" }}
         >
-          {[...images, ...images].map((src, i) => (
+          {[...images, ...images].map((image, i) => (
             <img
-              key={i}
-              src={`/carosuel/${src}`}
-              alt={`Carousel image ${i + 1}`}
+              key={`${image.url}-${i}`}
+              src={image.url}
+              alt={image.alt}
               className="inline-block w-48 h-48 object-cover rounded-lg shadow-md"
               loading="lazy"
             />
@@ -40,7 +34,6 @@ export default function WorkGallery() {
         </div>
       </div>
 
-      {/* Global keyframes animation */}
       <style jsx global>{`
         @keyframes scroll {
           0% {

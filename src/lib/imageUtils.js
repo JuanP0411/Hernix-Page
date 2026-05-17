@@ -1,6 +1,5 @@
-// Static array of carousel images matching the carousel-# pattern
-// Update this array when you add new carousel-#.png files to the carosuel folder
-export const getCarouselImages = () => {
+// Fallback carousel images when Contentful is unavailable
+export const getStaticCarouselImages = () => {
     return [
         "carousel-1.png",
         "carousel-2.png",
@@ -15,5 +14,8 @@ export const getCarouselImages = () => {
         "carousel-11.png",
         "carousel-12.png",
         "carousel-13.jpeg",
-    ];
+    ].map((filename) => ({
+        url: `/carosuel/${filename}`,
+        alt: filename,
+    }));
 };

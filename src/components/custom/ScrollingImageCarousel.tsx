@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { getCarouselImages } from "../../lib/imageUtils";
+import type { CarouselImage } from "../../lib/contentful";
 
 interface ScrollingImageCarouselProps {
   imageSize?: "small" | "medium" | "large" | "custom";
@@ -12,7 +12,7 @@ interface ScrollingImageCarouselProps {
   scrollDirection?: "left" | "right";
   animationDuration?: string;
   className?: string;
-  images?: string[];
+  images: CarouselImage[];
   imageClassName?: string;
 }
 
@@ -31,7 +31,7 @@ export default function ScrollingImageCarousel({
   images,
   imageClassName = "",
 }: ScrollingImageCarouselProps) {
-  const carouselImages = images || getCarouselImages();
+  const carouselImages = images;
   
   const getImageSizeClass = () => {
     if (customSize || imageSize === "custom") {
@@ -61,11 +61,11 @@ export default function ScrollingImageCarousel({
           className={`flex space-x-6 whitespace-nowrap ${getAnimationClass()} px-[10vw]`}
           style={{ animationDuration }}
         >
-          {[...carouselImages, ...carouselImages].map((src, i) => (
+          {[...carouselImages, ...carouselImages].map((image, i) => (
             <Image
-              key={i}
-              src={`/carosuel/${src}`}
-              alt={`Carousel image ${i + 1}`}
+              key={`${image.url}-${i}`}
+              src={image.url}
+              alt={image.alt}
               width={256}
               height={256}
               className={`inline-block ${getImageSizeClass()} object-cover rounded-lg shadow-md ${imageClassName}`}
